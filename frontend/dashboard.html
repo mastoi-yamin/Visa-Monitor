@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Schengen Monitor</title>
+
+    <link rel="stylesheet" href="css/dashboard.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <div class="layout">
+      <!-- SIDEBAR -->
+
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-icon">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+
+          <div>
+            <h2>Schengen</h2>
+
+            <small>Appointment Monitor</small>
+          </div>
+        </div>
+
+        <nav>
+          <a class="active">
+            <i class="fa-solid fa-chart-line"></i>
+
+            Dashboard
+          </a>
+
+          <a>
+            <i class="fa-solid fa-globe"></i>
+
+            Monitoring
+          </a>
+
+          <a>
+            <i class="fa-solid fa-clock-rotate-left"></i>
+
+            Activity
+          </a>
+
+          <a>
+            <i class="fa-solid fa-gear"></i>
+
+            Settings
+          </a>
+        </nav>
+
+        <button id="logoutBtn" class="logout">
+          <i class="fa-solid fa-right-from-bracket"></i>
+
+          Logout
+        </button>
+      </aside>
+
+      <!-- MAIN -->
+
+      <main class="content">
+        <!-- HEADER -->
+
+        <header class="topbar">
+          <div>
+            <h1>Dashboard</h1>
+
+            <p>Monitor Schengen appointments in real time.</p>
+          </div>
+
+          <div class="live-status">
+            <span class="pulse"></span>
+
+            LIVE
+          </div>
+        </header>
+
+        <!-- STATS -->
+
+        <section class="cards">
+          <div class="card">
+            <div class="card-icon blue">
+              <i class="fa-solid fa-circle-play"></i>
+            </div>
+
+            <div>
+              <span>Status</span>
+
+              <h2 id="status">Stopped</h2>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-icon green">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+
+            <div>
+              <span>Total Checks</span>
+
+              <h2 id="checks">0</h2>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-icon orange">
+              <i class="fa-solid fa-envelope"></i>
+            </div>
+
+            <div>
+              <span>Emails Sent</span>
+
+              <h2 id="emails">0</h2>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-icon purple">
+              <i class="fa-solid fa-clock"></i>
+            </div>
+
+            <div>
+              <span>Last Check</span>
+
+              <h2 id="lastCheck">--</h2>
+            </div>
+          </div>
+        </section>
+
+        <!-- SETTINGS -->
+
+        <section class="panel">
+          <div class="panel-title">
+            <i class="fa-solid fa-globe"></i>
+
+            Website Monitor
+          </div>
+
+          <div class="monitor-grid">
+            <div class="input-group">
+              <label> Website URL </label>
+
+              <input
+                id="websiteUrl"
+                type="text"
+                placeholder="https://example.com"
+              />
+            </div>
+
+            <div class="input-group">
+              <label> Check Interval (Seconds) </label>
+
+              <input id="interval" type="number" value="10" />
+            </div>
+          </div>
+
+          <div class="buttons">
+            <button id="startBtn" class="start">
+              <i class="fa-solid fa-play"></i>
+
+              Start Monitoring
+            </button>
+
+            <button id="stopBtn" class="stop">
+              <i class="fa-solid fa-stop"></i>
+
+              Stop
+            </button>
+          </div>
+        </section>
+
+        <!-- LOGS -->
+
+        <section class="panel">
+          <div class="panel-header">
+            <div class="panel-title">
+              <i class="fa-solid fa-wave-square"></i>
+
+              Live Activity
+            </div>
+
+            <button id="clearLogs">
+              <i class="fa-solid fa-trash"></i>
+
+              Clear
+            </button>
+          </div>
+
+          <div id="logContainer" class="logs"></div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast"></div>
+
+    <script src="/socket.io/socket.io.js"></script>
+
+    <script src="js/dashboard.js"></script>
+  </body>
+</html>

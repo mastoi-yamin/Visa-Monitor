@@ -1,0 +1,446 @@
+/* ======================================================
+   Website Monitoring System
+   Professional SaaS UI
+   Login + Landing Page
+====================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
+
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --success: #16a34a;
+  --danger: #dc2626;
+  --warning: #f59e0b;
+
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+
+  --shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+
+  --radius: 18px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+
+  color: var(--text);
+
+  overflow-x: hidden;
+
+  min-height: 100vh;
+}
+
+/* ==========================
+Background
+========================== */
+
+.background-shape {
+  position: fixed;
+
+  top: -200px;
+
+  right: -200px;
+
+  width: 650px;
+
+  height: 650px;
+
+  background: linear-gradient(135deg, #60a5fa, #2563eb);
+
+  border-radius: 50%;
+
+  filter: blur(120px);
+
+  opacity: 0.18;
+
+  z-index: -1;
+
+  animation: float 12s infinite alternate;
+}
+
+@keyframes float {
+  from {
+    transform: translateY(-40px);
+  }
+
+  to {
+    transform: translateY(40px);
+  }
+}
+
+/* ==========================
+Landing Hero
+========================== */
+
+.hero {
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  height: 100vh;
+
+  padding: 40px;
+
+  text-align: center;
+}
+
+.hero-content {
+  max-width: 760px;
+}
+
+.logo {
+  font-size: 80px;
+
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: 54px;
+
+  font-weight: 800;
+
+  margin-bottom: 20px;
+
+  color: #111827;
+}
+
+.hero p {
+  font-size: 18px;
+
+  line-height: 1.8;
+
+  color: var(--muted);
+
+  margin-bottom: 35px;
+}
+
+.btn {
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 8px;
+
+  padding: 14px 30px;
+
+  background: var(--primary);
+
+  color: #fff;
+
+  border: none;
+
+  border-radius: 12px;
+
+  text-decoration: none;
+
+  font-weight: 600;
+
+  transition: 0.3s;
+
+  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.25);
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+
+  background: var(--primary-dark);
+
+  color: #fff;
+}
+
+/* ==========================
+Login
+========================== */
+
+.login-container {
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  min-height: 100vh;
+
+  padding: 30px;
+}
+
+.login-card {
+  width: 100%;
+
+  max-width: 460px;
+
+  background: rgba(255, 255, 255, 0.88);
+
+  backdrop-filter: blur(20px);
+
+  border-radius: 22px;
+
+  padding: 40px;
+
+  box-shadow: var(--shadow);
+
+  border: 1px solid rgba(255, 255, 255, 0.6);
+
+  animation: fadeUp 0.7s ease;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+
+    transform: translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: none;
+  }
+}
+
+.logo-circle {
+  width: 90px;
+
+  height: 90px;
+
+  margin: auto;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  background: linear-gradient(135deg, #2563eb, #60a5fa);
+
+  border-radius: 50%;
+
+  color: #fff;
+
+  box-shadow: 0 15px 35px rgba(37, 99, 235, 0.35);
+}
+
+.logo-circle svg {
+  width: 42px;
+
+  height: 42px;
+}
+
+.login-card h2 {
+  font-weight: 700;
+
+  font-size: 30px;
+
+  margin-top: 10px;
+}
+
+.login-card p {
+  color: var(--muted);
+}
+
+/* ==========================
+Forms
+========================== */
+
+.form-label {
+  font-weight: 600;
+
+  font-size: 14px;
+
+  margin-bottom: 8px;
+
+  color: #334155;
+}
+
+.form-control {
+  height: 50px;
+
+  border-radius: 12px;
+
+  border: 1px solid var(--border);
+
+  transition: 0.3s;
+}
+
+.form-control:focus {
+  border-color: #2563eb;
+
+  box-shadow: 0 0 0 0.25rem rgba(37, 99, 235, 0.15);
+}
+
+.input-group-text {
+  background: #f8fafc;
+
+  border-radius: 12px 0 0 12px;
+
+  border: 1px solid var(--border);
+}
+
+.input-group .btn {
+  border-radius: 0 12px 12px 0;
+
+  background: #fff;
+
+  color: #64748b;
+
+  border: 1px solid var(--border);
+
+  box-shadow: none;
+}
+
+.input-group .btn:hover {
+  background: #f1f5f9;
+
+  transform: none;
+}
+
+/* ==========================
+Login Button
+========================== */
+
+.login-btn {
+  height: 52px;
+
+  border: none;
+
+  font-weight: 700;
+
+  font-size: 15px;
+
+  border-radius: 12px;
+
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+
+  transition: 0.35s;
+}
+
+.login-btn:hover {
+  transform: translateY(-2px);
+
+  box-shadow: 0 15px 30px rgba(37, 99, 235, 0.25);
+}
+
+/* ==========================
+Footer
+========================== */
+
+.footer {
+  text-align: center;
+
+  margin-top: 20px;
+
+  font-size: 13px;
+
+  color: var(--muted);
+}
+
+/* ==========================
+Error Message
+========================== */
+
+#error {
+  font-size: 14px;
+
+  margin-top: 15px;
+
+  font-weight: 600;
+
+  text-align: center;
+}
+
+/* ==========================
+Animations
+========================== */
+
+.fade-in {
+  animation: fade 0.5s;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ==========================
+Scrollbar
+========================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* ==========================
+Responsive
+========================== */
+
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 38px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  .login-card {
+    padding: 30px;
+  }
+
+  .logo-circle {
+    width: 75px;
+
+    height: 75px;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-card {
+    padding: 25px;
+  }
+
+  .hero {
+    padding: 20px;
+  }
+
+  .hero h1 {
+    font-size: 30px;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
